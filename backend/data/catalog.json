@@ -1,0 +1,60 @@
+{
+  "modules": [
+    { "name": "Auth", "files": 12, "tasks": 4, "notes": 4, "risk": "high", "changed": true, "color": "text-[#60a5fa]", "bg": "bg-[#3b82f6]/6 border-[#3b82f6]/18" },
+    { "name": "Meetings", "files": 18, "tasks": 1, "notes": 1, "risk": "medium", "changed": false, "color": "text-[#a78bfa]", "bg": "bg-[#8b5cf6]/6 border-[#8b5cf6]/18" },
+    { "name": "Notifications", "files": 9, "tasks": 6, "notes": 1, "risk": "high", "changed": true, "color": "text-[#00e676]", "bg": "bg-[#00e676]/6 border-[#00e676]/22" },
+    { "name": "Payments", "files": 15, "tasks": 3, "notes": 1, "risk": "high", "changed": false, "color": "text-[#f59e0b]", "bg": "bg-[#f59e0b]/6 border-[#f59e0b]/18" },
+    { "name": "Profile", "files": 11, "tasks": 1, "notes": 0, "risk": "low", "changed": false, "color": "text-[#34d399]", "bg": "bg-[#34d399]/6 border-[#34d399]/18" },
+    { "name": "Core", "files": 28, "tasks": 1, "notes": 0, "risk": "low", "changed": false, "color": "text-[#4ade80]", "bg": "bg-[#4ade80]/6 border-[#4ade80]/18" },
+    { "name": "Network", "files": 14, "tasks": 1, "notes": 0, "risk": "medium", "changed": true, "color": "text-[#fb923c]", "bg": "bg-[#fb923c]/6 border-[#fb923c]/18" },
+    { "name": "UI", "files": 45, "tasks": 1, "notes": 0, "risk": "low", "changed": false, "color": "text-[#94a3b8]", "bg": "bg-[#94a3b8]/6 border-[#94a3b8]/18" }
+  ],
+  "files": [
+    { "name": "AuthService.kt", "mod": "Auth", "type": "Service", "tasks": 3, "notes": 2, "up": "20 июня", "risk": "High", "purpose": "Центральный сервис авторизации: логин, логаут, обновление токена.", "symbols": ["validateToken()", "login()", "refresh()"], "usedIn": ["AppModule.kt", "TokenInterceptor.kt"] },
+    { "name": "TokenInterceptor.kt", "mod": "Auth", "type": "Interceptor", "tasks": 2, "notes": 1, "up": "19 июня", "risk": "High", "purpose": "OkHttp-перехватчик: подставляет токен в заголовки запросов.", "symbols": ["intercept()"], "usedIn": ["NetworkClient.kt"] },
+    { "name": "SessionManager.kt", "mod": "Auth", "type": "Manager", "tasks": 1, "notes": 2, "up": "18 июня", "risk": "Medium", "purpose": "Хранит и проверяет состояние сессии пользователя.", "symbols": ["isExpired()", "getToken()", "clear()"], "usedIn": ["AuthService.kt", "TokenInterceptor.kt"] },
+    { "name": "NotificationService.kt", "mod": "Notifications", "type": "Service", "tasks": 4, "notes": 3, "up": "21 июня", "risk": "High", "purpose": "Регистрация устройства и обработка push-уведомлений.", "symbols": ["registerDevice()", "sendToServer()"], "usedIn": ["AppModule.kt", "NotificationRepository.kt"] },
+    { "name": "PushTokenHandler.kt", "mod": "Notifications", "type": "Handler", "tasks": 2, "notes": 0, "up": "20 июня", "risk": "Medium", "purpose": "Получение и обновление FCM push-токена.", "symbols": ["getCurrentToken()", "onTokenRefresh()"], "usedIn": ["NotificationService.kt"] },
+    { "name": "NotificationSettingsScreen.kt", "mod": "Notifications", "type": "Screen", "tasks": 1, "notes": 0, "up": "17 июня", "risk": "Low", "purpose": "UI настроек уведомлений пользователя.", "symbols": ["NotificationSettingsScreen()"], "usedIn": ["AppNavigation.kt"] },
+    { "name": "MeetingService.kt", "mod": "Meetings", "type": "Service", "tasks": 1, "notes": 1, "up": "15 июня", "risk": "Medium", "purpose": "Создание и управление встречами.", "symbols": ["createMeeting()", "cancel()"], "usedIn": ["MeetingInfoViewModel.kt"] },
+    { "name": "PaymentsRepository.kt", "mod": "Payments", "type": "Repository", "tasks": 2, "notes": 1, "up": "16 июня", "risk": "High", "purpose": "Репозиторий платежей: запросы, retry, маппинг ошибок.", "symbols": ["charge()", "retry()"], "usedIn": ["PaymentViewModel.kt"] },
+    { "name": "ProfileViewModel.kt", "mod": "Profile", "type": "ViewModel", "tasks": 1, "notes": 0, "up": "14 июня", "risk": "Low", "purpose": "ViewModel экрана профиля.", "symbols": ["loadProfile()"], "usedIn": ["ProfileScreen.kt"] },
+    { "name": "NetworkClient.kt", "mod": "Network", "type": "Client", "tasks": 1, "notes": 0, "up": "18 июня", "risk": "Medium", "purpose": "Конфигурация HTTP-клиента и перехватчиков.", "symbols": ["build()"], "usedIn": ["AuthService.kt", "PaymentsRepository.kt"] },
+    { "name": "AppNavigation.kt", "mod": "UI", "type": "Navigation", "tasks": 1, "notes": 0, "up": "13 июня", "risk": "Low", "purpose": "Граф навигации приложения.", "symbols": ["NavHost()"], "usedIn": ["MainActivity.kt"] },
+    { "name": "MeetingInfoViewModel.kt", "mod": "Meetings", "type": "ViewModel", "tasks": 0, "notes": 0, "up": "12 июня", "risk": "Low", "purpose": "ViewModel экрана информации о встрече.", "symbols": ["loadMeeting()"], "usedIn": ["MeetingInfoScreen.kt"] }
+  ],
+  "codeFiles": {
+    "NotificationService.kt": [
+      { "n": 1, "code": "class NotificationService(", "kind": "normal" },
+      { "n": 2, "code": "    private val tokenHandler: PushTokenHandler,", "kind": "normal" },
+      { "n": 3, "code": "    private val repository: NotificationRepository", "kind": "normal" },
+      { "n": 4, "code": ") {", "kind": "normal" },
+      { "n": 5, "code": "", "kind": "normal" },
+      { "n": 6, "code": "    suspend fun registerDevice(userId: String) {", "kind": "normal" },
+      { "n": 7, "code": "        val token = tokenHandler.getCurrentToken()", "kind": "normal" },
+      { "n": 8, "code": "        // TODO: handle token refresh race condition", "kind": "comment" },
+      { "n": 9, "code": "        repository.saveToken(userId, token)", "kind": "normal" },
+      { "n": 10, "code": "        sendToServer(userId, token)", "kind": "normal" },
+      { "n": 11, "code": "    }", "kind": "normal" },
+      { "n": 12, "code": "", "kind": "normal" },
+      { "n": 13, "code": "    suspend fun sendToServer(userId: String, token: String) {", "kind": "normal" },
+      { "n": 14, "code": "        try {", "kind": "normal" },
+      { "n": 15, "code": "            api.registerPushToken(userId, token)", "kind": "normal" },
+      { "n": 16, "code": "        } catch (e: HttpException) {", "kind": "normal" },
+      { "n": 17, "code": "            // retry logic — move to repository", "kind": "comment" },
+      { "n": 18, "code": "            delay(2000)", "kind": "normal" },
+      { "n": 19, "code": "            api.registerPushToken(userId, token)", "kind": "normal" },
+      { "n": 20, "code": "        }", "kind": "normal" },
+      { "n": 21, "code": "    }", "kind": "normal" },
+      { "n": 22, "code": "}", "kind": "normal" }
+    ]
+  },
+  "aiSubtasks": [
+    "Найти текущую инфраструктуру уведомлений",
+    "Добавить хранение push token",
+    "Отправить push token на бэкенд",
+    "Обработать входящие уведомления",
+    "Добавить экран настроек уведомлений",
+    "Проверить permissions и edge cases"
+  ]
+}

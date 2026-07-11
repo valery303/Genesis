@@ -1,0 +1,11 @@
+node_modules/
+.idea/
+.venv/
+Kodik demo.zip
+dist/
+__pycache__/
+*.pyc
+backend/data/app.db
+backend/.env
+.figma-token
+figma-dump/

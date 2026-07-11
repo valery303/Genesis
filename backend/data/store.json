@@ -1,0 +1,235 @@
+{
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "Добавить систему уведомлений",
+      "desc": "Реализовать полный цикл push-уведомлений: от регистрации токена до обработки входящих сообщений и UI настроек. Требует координации с Auth и Data модулями.",
+      "status": "in-progress",
+      "priority": "high",
+      "deadline": "24 июня 2026",
+      "assignee": "Ты",
+      "mod": "notifications",
+      "files": ["notifications/notification_service.py", "notifications/push_token_handler.py", "auth/auth_service.py", "auth/session_manager.py", "notifications/notification_settings.py", "profile/profile_view_model.py"],
+      "subs": [
+        {
+          "id": "ST-01",
+          "title": "Найти текущую инфраструктуру push-уведомлений",
+          "status": "done",
+          "complexity": "Low",
+          "risk": "Low",
+          "files": ["notifications/notification_service.py", "notifications/push_token_handler.py"],
+          "desc": "Проанализировать существующий код отправки уведомлений и найти точки расширения.",
+          "note": "Нашли устаревший FCM adapter, нужна замена."
+        },
+        {
+          "id": "ST-02",
+          "title": "Добавить хранение push token",
+          "status": "done",
+          "complexity": "Medium",
+          "risk": "Medium",
+          "files": ["notifications/push_token_handler.py", "auth/session_manager.py"],
+          "desc": "Сохранять токен устройства локально и синхронизировать с сессией пользователя.",
+          "note": null
+        },
+        {
+          "id": "ST-03",
+          "title": "Реализовать регистрацию токена на сервере",
+          "status": "in-progress",
+          "complexity": "Medium",
+          "risk": "High",
+          "files": ["auth/auth_service.py", "notifications/notification_service.py"],
+          "desc": "Отправлять push token на бэкенд при логине и обновлении сессии.",
+          "note": "Проверить race condition: токен может не успеть обновиться до отправки."
+        },
+        {
+          "id": "ST-04",
+          "title": "Добавить обработку входящих уведомлений",
+          "status": "not-started",
+          "complexity": "High",
+          "risk": "Medium",
+          "files": ["notifications/notification_service.py", "notifications/push_token_handler.py"],
+          "desc": "Парсить входящие payload, строить deep links, показывать системные уведомления.",
+          "note": null
+        },
+        {
+          "id": "ST-05",
+          "title": "Добавить UI-настройки уведомлений",
+          "status": "not-started",
+          "complexity": "Low",
+          "risk": "Low",
+          "files": ["notifications/notification_settings.py", "profile/profile_view_model.py"],
+          "desc": "Экран с переключателями типов уведомлений и расписанием тихих часов.",
+          "note": null
+        },
+        {
+          "id": "ST-06",
+          "title": "Проверить permissions и edge cases",
+          "status": "not-started",
+          "complexity": "Medium",
+          "risk": "High",
+          "files": ["notifications/notification_service.py", "auth/auth_service.py"],
+          "desc": "Обработать отказ в разрешениях, истёкший токен, фоновые ограничения ОС.",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "T-007",
+      "title": "Переделать авторизацию",
+      "desc": "Перевести авторизацию на refresh-token flow и убрать временные костыли в перехватчике запросов.",
+      "status": "not-started",
+      "priority": "high",
+      "deadline": "28 июня 2026",
+      "assignee": "Ты",
+      "mod": "auth",
+      "files": ["auth/auth_service.py", "auth/token_interceptor.py", "auth/session_manager.py"],
+      "subs": [
+        {
+          "id": "ST-07",
+          "title": "Описать новый refresh token flow",
+          "status": "not-started",
+          "complexity": "Medium",
+          "risk": "Medium",
+          "files": ["auth/auth_service.py"],
+          "desc": "Спроектировать обновление токена без гонок.",
+          "note": null
+        },
+        {
+          "id": "ST-08",
+          "title": "Убрать костыль в TokenInterceptor",
+          "status": "not-started",
+          "complexity": "Medium",
+          "risk": "High",
+          "files": ["auth/token_interceptor.py"],
+          "desc": "Заменить временный workaround на корректную логику.",
+          "note": "Временный костыль — см. TODO в файле."
+        },
+        {
+          "id": "ST-09",
+          "title": "Покрыть тестами инвалидацию сессии",
+          "status": "not-started",
+          "complexity": "Low",
+          "risk": "Low",
+          "files": ["auth/session_manager.py"],
+          "desc": "Unit-тесты на истечение и обновление токена.",
+          "note": null
+        },
+        {
+          "id": "ST-10",
+          "title": "Проверить таймзоны в is_expired()",
+          "status": "not-started",
+          "complexity": "Low",
+          "risk": "Medium",
+          "files": ["auth/session_manager.py"],
+          "desc": "is_expired() сейчас не учитывает timezone.",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "T-012",
+      "title": "Исправить логику оплаты",
+      "desc": "Устранить дублирование retry-логики и привести обработку ошибок платежей к единому виду.",
+      "status": "blocked",
+      "priority": "critical",
+      "deadline": "22 июня 2026",
+      "assignee": "Ты",
+      "mod": "payments",
+      "files": ["payments/payment_repository.py", "core/http_client.py"],
+      "subs": [
+        {
+          "id": "ST-11",
+          "title": "Анализ текущей логики оплаты",
+          "status": "done",
+          "complexity": "Low",
+          "risk": "Low",
+          "files": ["payments/payment_repository.py"],
+          "desc": "Собрать все места с retry и обработкой ошибок.",
+          "note": null
+        },
+        {
+          "id": "ST-12",
+          "title": "Вынести retries в repository",
+          "status": "blocked",
+          "complexity": "Medium",
+          "risk": "High",
+          "files": ["payments/payment_repository.py", "core/http_client.py"],
+          "desc": "Сейчас retry дублируется в repository и в HttpClient.",
+          "note": "Ждём решения по политике повторов от бэкенда."
+        },
+        {
+          "id": "ST-13",
+          "title": "Унифицировать обработку ошибок",
+          "status": "not-started",
+          "complexity": "Medium",
+          "risk": "Medium",
+          "files": ["payments/payment_repository.py"],
+          "desc": "Единый маппинг ошибок платежей в доменные типы.",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "N-01",
+      "file": "auth/token_interceptor.py",
+      "line": 10,
+      "mod": "auth",
+      "text": "Временный костыль - refresh token logic. Потом вынести в use case.",
+      "type": "tech-debt",
+      "status": "open",
+      "author": "Ты",
+      "time": "1ч назад",
+      "tasks": ["T-007"]
+    },
+    {
+      "id": "N-02",
+      "file": "notifications/notification_service.py",
+      "line": 14,
+      "mod": "notifications",
+      "text": "Check if token is duplicated after repeated login. Токен может не успеть обновиться.",
+      "type": "bug",
+      "status": "needs-review",
+      "author": "Ты",
+      "time": "3ч назад",
+      "tasks": ["T-001"]
+    },
+    {
+      "id": "N-03",
+      "file": "payments/payment_repository.py",
+      "line": 17,
+      "mod": "payments",
+      "text": "Логику retries лучше перенести в repository, сейчас дублируется в repository и в HttpClient.",
+      "type": "refactor",
+      "status": "open",
+      "author": "Ты",
+      "time": "вчера",
+      "tasks": ["T-012"]
+    },
+    {
+      "id": "N-04",
+      "file": "auth/auth_service.py",
+      "line": 1,
+      "mod": "auth",
+      "text": "Проверить, не ломает ли это refresh token flow при инвалидации сессии.",
+      "type": "review",
+      "status": "needs-review",
+      "author": "Ты",
+      "time": "2д назад",
+      "tasks": ["T-007"]
+    },
+    {
+      "id": "N-05",
+      "file": "auth/session_manager.py",
+      "line": 12,
+      "mod": "auth",
+      "text": "is_expired() не учитывает timezone - потенциальная проблема при деплое в другом часовом поясе.",
+      "type": "bug",
+      "status": "open",
+      "author": "Ты",
+      "time": "3д назад",
+      "tasks": []
+    }
+  ]
+}
